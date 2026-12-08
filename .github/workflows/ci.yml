@@ -3,6 +3,10 @@ on: [push, pull_request]
 permissions:
     contents: read # to fetch code (actions/checkout)
 
+concurrency:
+    group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
     test:
         name: Test on ${{ matrix.os }}
